@@ -1,15 +1,38 @@
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from 'react-native';
 
-export default function Index() {
+import { colors, spacing, typography } from '@/src/theme';
+
+export default function HomeScreen() {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>iComendas</Text>
+
+      <Text style={styles.subtitle}>
+        Encontre produtos disponíveis ou faça sua encomenda.
+      </Text>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.lg,
+    backgroundColor: colors.background,
+  },
+
+  title: {
+    color: colors.primary,
+    fontSize: typography.sizes.xxl,
+    fontWeight: typography.weights.bold,
+  },
+
+  subtitle: {
+    marginTop: spacing.sm,
+    color: colors.textSecondary,
+    fontSize: typography.sizes.md,
+    textAlign: 'center',
+  },
+});
